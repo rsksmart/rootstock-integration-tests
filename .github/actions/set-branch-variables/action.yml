@@ -98,3 +98,16 @@ runs:
         echo "RIT_BRANCH=$RIT_BRANCH" >> $GITHUB_ENV
         echo "POWPEG_BRANCH=$POWPEG_BRANCH" >> $GITHUB_ENV
         echo "TEST_SUITE=$TEST_SUITE" >> $GITHUB_ENV
+
+        # GitHub doesn't show workflow_dispatch inputs on the run page, so publish the resolved
+        # values to the run summary. Safe to render as markdown: all values were validated above.
+        {
+          echo "### Run parameters"
+          echo ""
+          echo "| Parameter | Value |"
+          echo "|---|---|"
+          echo "| RSKj branch | \`$RSKJ_BRANCH\` |"
+          echo "| PowPeg branch | \`$POWPEG_BRANCH\` |"
+          echo "| RIT branch | \`$RIT_BRANCH\` |"
+          echo "| Test suite | \`$TEST_SUITE\` |"
+        } >> "$GITHUB_STEP_SUMMARY"
