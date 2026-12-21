@@ -26,7 +26,7 @@
   "author": "",
   "license": "GPL3",
   "dependencies": {
-    "@noble/secp256k1": "3.2.0",
+    "@noble/secp256k1": "3.3.0",
     "@rsksmart/bridge-state-data-parser": "4.1.0",
     "@rsksmart/bridge-transaction-parser": "3.1.0",
     "@rsksmart/btc-eth-unit-converter": "1.0.1",
@@ -54,7 +54,7 @@
     "mocha-multi-reporters": "1.5.2",
     "pegin-address-verificator": "git+https://git@github.com/rsksmart/pegin-address-verifier#v0.4.0",
     "rsk-transaction-helper": "git+https://github.com/rsksmart/rootstock-transaction-helper#v3.1.0",
-    "solc": "0.8.39",
+    "solc": "0.9.0",
     "stream-line-wrapper": "0.1.1",
     "tiny-secp256k1": "2.2.5",
     "tmp": "0.2.7",
@@ -63,7 +63,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "eslint": "10.16.0",
-    "eslint-config-prettier": "10.1.9",
+    "eslint-config-prettier": "10.2.0",
     "globals": "17.15.0",
     "prettier": "3.10.2",
     "shelljs": "0.10.0"
