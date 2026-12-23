@@ -1,7 +1,7 @@
 const expect = require('chai').expect;
 const bitcoinJs = require('bitcoinjs-lib');
 const rskUtils = require('../../../lib/rsk-utils');
-const { wait, ensure0x, retryWithCheck } = require('../../../lib/utils');
+const { ensure0x, retryWithCheck } = require('../../../lib/utils');
 const CustomError = require('../../../lib/CustomError');
 const { getBridge } = require('../../../lib/bridge-provider');
 const { getBtcClient } = require('../../../lib/btc-client-provider');
@@ -30,9 +30,9 @@ describe('@regression @bridge-methods Calling coinbase information methods', () 
             );
 
             const blockHash = await btcClient.mine(1);
-            await wait(1000);
-            await rskTxHelper.updateBridge();
-            await rskUtils.waitForRskMempoolToGetNewTxs(rskTxHelper);
+            // The bridge must know the btc block before the coinbase is registered, so the header
+            // update has to be mined in an earlier rsk block than the registration tx.
+            await rskUtils.waitAndUpdateBridge(rskTxHelper);
 
             const blockData = await btcClient.nodeClient.getBlock(blockHash[0], false);
             const block = bitcoinJs.Block.fromHex(blockData);
